@@ -152,6 +152,35 @@ class Win(Base):
     felt_like: Mapped[Optional[str]] = mapped_column(Text)
 
 
+class PhrasingTemplate(Base):
+    """User-authored nudge text keyed by tone.
+
+    The muse's voice belongs to the user. Each template may reference
+    `{door}`, `{project_title}`, and `{why}` placeholders; the phrasing
+    picker renders one that hasn't been sent to this user in the last
+    14 days.
+    """
+
+    __tablename__ = "phrasing_templates"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(nullable=False)
+    tone: Mapped[str] = mapped_column(Text, nullable=False)
+    template: Mapped[str] = mapped_column(Text, nullable=False)
+    # SQLite has no bool -- 1/0 int for parity with schema.sql.
+    active: Mapped[int] = mapped_column(nullable=False, default=1)
+    created_at: Mapped[str] = mapped_column(Text, nullable=False)
+
+    __table_args__ = (
+        Index(
+            "idx_phrasing_active",
+            "user_id",
+            "tone",
+            "active",
+        ),
+    )
+
+
 class WeeklyDigest(Base):
     """Friday self-buddy artifact."""
 

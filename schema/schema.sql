@@ -99,3 +99,18 @@ CREATE INDEX idx_nudges_novelty
 -- project matching the user's energy that I haven't offered five times."
 CREATE INDEX idx_next_actions_surface
     ON next_actions (project_id, status, energy_fit, surface_count);
+
+-- v1.1: phrasing templates
+-- User-authored nudge text keyed by tone. The muse's voice belongs to
+-- the user; the decision engine renders these with door/project vars
+-- and dedupes against 14-day nudge history for novelty.
+CREATE TABLE phrasing_templates (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id     INTEGER NOT NULL,
+    tone        TEXT    NOT NULL,
+    template    TEXT    NOT NULL,
+    active      INTEGER NOT NULL DEFAULT 1,
+    created_at  TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX idx_phrasing_active
+    ON phrasing_templates (user_id, tone, active);
