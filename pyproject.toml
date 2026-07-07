@@ -1,0 +1,8 @@
+[project]
+name = "muse"
+version = "0.0.1"
+description = "Muse: an accountability and momentum app for ADHD folks and creative multi-project workers. Backend that surfaces one 5-minute door at a time."
+requires-python = ">=3.11,<3.13"
+authors = [
+    { name = "Daniel J Rita", email = "danieljrita@hotmail.com" },
+]
